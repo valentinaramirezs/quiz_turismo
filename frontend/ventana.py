@@ -16,7 +16,7 @@ from tkinter import ttk
 from backend.historial import Historial
 from backend.preguntas import cargar_preguntas
 from frontend.clasificacion import PantallaClasificacion
-from frontend.estilos import ROJO, TECLAS
+from frontend.estilos import TECLAS
 from frontend.inicio import PantallaInicio
 from frontend.juego import PantallaJuego
 from frontend.resultado import PantallaResultado
@@ -34,16 +34,17 @@ class App(tk.Tk):
         self.partida = None
         self.guardada = False
         self.alias_anterior = ""
+        self.aviso_inicio = ""
         self.pantalla_actual = None
         self.contenedor = ttk.Frame(self, padding=20)
         self.contenedor.pack(fill="both", expand=True)
         try:
             self.preguntas = cargar_preguntas(BASE / "datos" / "preguntas.json")
+            if not self.preguntas:
+                self.aviso_inicio = "No hay preguntas disponibles para iniciar una partida."
         except (OSError, ValueError, KeyError, TypeError, NotImplementedError) as error:
             self.preguntas = []
-            ttk.Label(self.contenedor, foreground=ROJO, wraplength=520,
-                      text=f"No se pudo cargar el banco de preguntas: {error}").pack()
-            return
+            self.aviso_inicio = f"No se pudo cargar el banco de preguntas: {error}"
         self.ir_inicio()
 
     def mostrar(self, clase_pantalla, **opciones):
@@ -56,7 +57,7 @@ class App(tk.Tk):
         self.pantalla_actual.tkraise()
 
     def ir_inicio(self):
-        self.mostrar(PantallaInicio)
+        self.mostrar(PantallaInicio, aviso=self.aviso_inicio)
 
     def ir_juego(self):
         self.mostrar(PantallaJuego)
