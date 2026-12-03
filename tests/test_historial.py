@@ -32,6 +32,14 @@ class PruebasHistorial(unittest.TestCase):
         self.historial.guardar_partida("Luna", 7, 70)
         self.assertEqual(Historial(self.ruta).guardar_partida("Sol", 3, 30), 2)
 
+    def test_consecutivo_usa_el_mayor_numero_guardado(self):
+        self.ruta.parent.mkdir(parents=True)
+        self.ruta.write_text(json.dumps([
+            {"partida": 2, "alias": "Luna", "aciertos": 7, "puntaje": 70},
+            {"partida": 5, "alias": "Sol", "aciertos": 3, "puntaje": 30},
+        ]), encoding="utf-8")
+        self.assertEqual(self.historial.guardar_partida("Mar", 4, 40), 6)
+
     def test_archivo_ilegible_no_se_sobrescribe(self):
         self.ruta.parent.mkdir(parents=True)
         self.ruta.write_text("{esto no es json", encoding="utf-8")
