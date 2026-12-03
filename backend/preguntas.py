@@ -1,4 +1,3 @@
-"""Carga del banco de preguntas (responsable: Kevin). Sin interfaz."""
 import json
 from pathlib import Path
 
@@ -13,6 +12,12 @@ def cargar_preguntas(ruta):
     """
     datos = json.loads(Path(ruta).read_text(encoding="utf-8"))
     return [
-        Pregunta(d["id"], d["enunciado"], d["opciones"], d["correcta"])
+        Pregunta(
+            d["id"],
+            d["enunciado"],
+            d["opciones"],
+            d["correcta"],
+            d.get("imagen")  # <--- Este es el dato nuevo para cargar la imagen
+        )
         for d in datos
     ]

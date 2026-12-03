@@ -1,12 +1,12 @@
 [
-  {"id": 1, "enunciado": "¿En qué país se encuentra la ciudadela inca de Machu Picchu?", "opciones": ["Bolivia", "Perú", "Ecuador", "Colombia"], "correcta": 1},
-  {"id": 2, "enunciado": "¿En qué ciudad está la Torre Eiffel?", "opciones": ["Londres", "Roma", "París", "Berlín"], "correcta": 2},
-  {"id": 3, "enunciado": "¿En qué país se encuentra el Taj Mahal?", "opciones": ["India", "Pakistán", "Irán", "Nepal"], "correcta": 0},
-  {"id": 4, "enunciado": "¿En qué ciudad está el Coliseo?", "opciones": ["Atenas", "Estambul", "Madrid", "Roma"], "correcta": 3},
-  {"id": 5, "enunciado": "¿En qué país están las pirámides de Guiza?", "opciones": ["Sudán", "Egipto", "Marruecos", "Jordania"], "correcta": 1},
-  {"id": 6, "enunciado": "¿En qué ciudad está la estatua del Cristo Redentor del cerro del Corcovado?", "opciones": ["São Paulo", "Buenos Aires", "Río de Janeiro", "Lima"], "correcta": 2},
-  {"id": 7, "enunciado": "¿En qué país se encuentra la antigua ciudad de Petra?", "opciones": ["Jordania", "Israel", "Líbano", "Arabia Saudita"], "correcta": 0},
-  {"id": 8, "enunciado": "¿En qué país está el templo de Angkor Wat?", "opciones": ["Tailandia", "Vietnam", "Laos", "Camboya"], "correcta": 3},
-  {"id": 9, "enunciado": "¿En qué ciudad está la Ópera con techos en forma de velas, junto a su bahía?", "opciones": ["Melbourne", "Sídney", "Auckland", "Brisbane"], "correcta": 1},
-  {"id": 10, "enunciado": "¿En qué país está Caño Cristales, conocido como el río de los cinco colores?", "opciones": ["Venezuela", "Brasil", "Colombia", "Perú"], "correcta": 2}
+  {"id": 1, "enunciado": "¿En qué país se encuentra la ciudadela inca de Machu Picchu?", "opciones": ["Bolivia", "Perú", "Ecuador", "Colombia"], "correcta": 1, "imagen": "imagenes/machu_picchu.jpg"},
+  {"id": 2, "enunciado": "¿En qué ciudad está la Torre Eiffel?", "opciones": ["Londres", "Roma", "París", "Berlín"], "correcta": 2, "imagen": "imagenes/torre_eiffel.jpg"},
+  {"id": 3, "enunciado": "¿En qué país se encuentra el Taj Mahal?", "opciones": ["India", "Pakistán", "Irán", "Nepal"], "correcta": 0, "imagen": "imagenes/taj_mahal.jpg"},
+  {"id": 4, "enunciado": "¿En qué ciudad está el Coliseo?", "opciones": ["Atenas", "Estambul", "Madrid", "Roma"], "correcta": 3, "imagen": "imagenes/coliseo.jpg"},
+  {"id": 5, "enunciado": "¿En qué país están las pirámides de Guiza?", "opciones": ["Sudán", "Egipto", "Marruecos", "Jordania"], "correcta": 1, "imagen": "imagenes/piramides.jpg"},
+  {"id": 6, "enunciado": "¿En qué ciudad está la estatua del Cristo Redentor del cerro del Corcovado?", "opciones": ["São Paulo", "Buenos Aires", "Río de Janeiro", "Lima"], "correcta": 2, "imagen": "imagenes/cristo_redentor.jpg"},
+  {"id": 7, "enunciado": "¿En qué país se encuentra la antigua ciudad de Petra?", "opciones": ["Jordania", "Israel", "Líbano", "Arabia Saudita"], "correcta": 0, "imagen": "imagenes/petra.jpg"},
+  {"id": 8, "enunciado": "¿En qué país está el templo de Angkor Wat?", "opciones": ["Tailandia", "Vietnam", "Laos", "Camboya"], "correcta": 3, "imagen": "imagenes/angkor_wat.jpg"},
+  {"id": 9, "enunciado": "¿En qué ciudad está la Ópera con techos en forma de velas, junto a su bahía?", "opciones": ["Melbourne", "Sídney", "Auckland", "Brisbane"], "correcta": 1, "imagen": "imagenes/opera_sydney.jpg"},
+  {"id": 10, "enunciado": "¿En qué país está Caño Cristales, conocido como el río de los cinco colores?", "opciones": ["Venezuela", "Brasil", "Colombia", "Perú"], "correcta": 2, "imagen": "imagenes/cano_cristales.jpg"}
 ]

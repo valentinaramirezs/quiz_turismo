@@ -18,13 +18,9 @@ PUNTOS_POR_ACIERTO = 10
 
 
 class Pregunta:
-    """Enunciado, cuatro opciones y la posición (0 a 3) de la única correcta.
+    """Enunciado, cuatro opciones, posición (0 a 3) de la correcta e imagen opcional."""
 
-    Atributos: id, enunciado, opciones (lista), correcta.
-    Lanza ValueError si no hay exactamente 4 opciones o si `correcta` no está en 0..3.
-    """
-
-    def __init__(self, id, enunciado, opciones, correcta):
+    def __init__(self, id, enunciado, opciones, correcta, imagen=None):
         if len(opciones) != 4:
             raise ValueError("La pregunta debe tener exactamente 4 opciones.")
         if correcta not in (0, 1, 2, 3):
@@ -34,11 +30,11 @@ class Pregunta:
         self.enunciado = enunciado
         self.opciones = opciones
         self.correcta = correcta
+        self.imagen = imagen  # Permite guardar la ruta (ej: "imagenes/coliseo.jpg")
 
     def es_correcta(self, opcion):
         """True si `opcion` (0 a 3) es la correcta."""
         return opcion == self.correcta
-
 
 class Partida:
     """Una partida de un jugador: guarda las respuestas y calcula el resultado.
