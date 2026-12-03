@@ -53,6 +53,7 @@ class App(tk.Tk):
             self.pantalla_actual.destroy()
         self.pantalla_actual = clase_pantalla(self.contenedor, self, **opciones)
         self.pantalla_actual.pack(fill="both", expand=True)
+        self.pantalla_actual.tkraise()
 
     def ir_inicio(self):
         self.mostrar(PantallaInicio)
