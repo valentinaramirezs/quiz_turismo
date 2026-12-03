@@ -12,4 +12,14 @@ def validar_alias(texto):
       - el alias limpio tiene menos de ALIAS_MIN o más de ALIAS_MAX caracteres.
     La pantalla de inicio muestra str(error) tal cual.
     """
-    raise NotImplementedError("TODO (Natalia): implementar validar_alias")
+    if not isinstance(texto, str):
+        raise ValueError("El alias no puede estar vacío.")
+
+    alias = texto.strip()
+    if not alias:
+        raise ValueError("El alias no puede estar vacío.")
+    if len(alias) < ALIAS_MIN:
+        raise ValueError(f"El alias debe tener al menos {ALIAS_MIN} caracteres.")
+    if len(alias) > ALIAS_MAX:
+        raise ValueError(f"El alias debe tener como máximo {ALIAS_MAX} caracteres.")
+    return alias
