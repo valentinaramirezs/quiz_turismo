@@ -4,9 +4,8 @@
 def mejores_partidas(partidas, cantidad=5):
     """Devuelve las `cantidad` mejores partidas, o todas si hay menos (RF6).
 
-    `partidas` es la lista de registros del historial (diccionarios con las claves
-    "partida", "alias", "aciertos" y "puntaje").
-    Orden: mayor puntaje primero; en empate, la partida registrada antes (menor "partida").
-    Un mismo alias puede aparecer varias veces. No debe modificar la lista recibida.
+    Orden: mayor puntaje primero; en empate, la registrada antes.
+    No modifica la lista recibida.
     """
-    raise NotImplementedError("TODO (Kevin): mejores_partidas")
+    ordenadas = sorted(partidas, key=lambda p: (-p["puntaje"], p["partida"]))
+    return ordenadas[:cantidad]

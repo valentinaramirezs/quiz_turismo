@@ -1,11 +1,18 @@
 """Carga del banco de preguntas (responsable: Kevin). Sin interfaz."""
+import json
+from pathlib import Path
+
+from backend.modelo import Pregunta
 
 
 def cargar_preguntas(ruta):
-    """Lee `datos/preguntas.json` y devuelve una lista de objetos Pregunta (backend.modelo).
+    """Lee el JSON de preguntas y devuelve una lista de objetos Pregunta.
 
-    Cada elemento del JSON tiene: id, enunciado, opciones (4) y correcta (0 a 3).
-    Si el archivo no existe o el contenido es inválido, deja que la excepción suba
-    (OSError, ValueError o KeyError): la ventana principal muestra el problema.
+    Si el archivo no existe o es inválido, la excepción sube
+    y la ventana principal muestra el problema.
     """
-    raise NotImplementedError("TODO (Kevin): cargar_preguntas")
+    datos = json.loads(Path(ruta).read_text(encoding="utf-8"))
+    return [
+        Pregunta(d["id"], d["enunciado"], d["opciones"], d["correcta"])
+        for d in datos
+    ]
