@@ -25,11 +25,19 @@ class Pregunta:
     """
 
     def __init__(self, id, enunciado, opciones, correcta):
-        raise NotImplementedError("TODO (Valentina): constructor de Pregunta")
+        if len(opciones) != 4:
+            raise ValueError("La pregunta debe tener exactamente 4 opciones.")
+        if correcta not in (0, 1, 2, 3):
+            raise ValueError("El índice de la respuesta correcta debe estar entre 0 y 3.")
+
+        self.id = id
+        self.enunciado = enunciado
+        self.opciones = opciones
+        self.correcta = correcta
 
     def es_correcta(self, opcion):
         """True si `opcion` (0 a 3) es la correcta."""
-        raise NotImplementedError("TODO (Valentina)")
+        return opcion == self.correcta
 
 
 class Partida:
@@ -41,23 +49,33 @@ class Partida:
     """
 
     def __init__(self, alias, preguntas):
-        raise NotImplementedError("TODO (Valentina): constructor de Partida")
+        self.alias = validar_alias(alias)
+        if not preguntas:
+            raise ValueError("La lista de preguntas no puede estar vacía.")
+
+        self.preguntas = preguntas
+        self._indice_actual = 0
+        self._respuestas = {}  # {indice: opcion_seleccionada}
 
     @property
     def pregunta_actual(self):
-        raise NotImplementedError("TODO (Valentina)")
+        if self.terminada:
+            return None
+        return self.preguntas[self._indice_actual]
 
     @property
     def numero_actual(self):
-        raise NotImplementedError("TODO (Valentina)")
+        return self._indice_actual + 1
 
     @property
     def total(self):
-        raise NotImplementedError("TODO (Valentina)")
+        return len(self.preguntas)
 
     @property
     def ya_respondida(self):
-        raise NotImplementedError("TODO (Valentina)")
+        if self.terminada:
+            return False
+        return self._indice_actual in self._respuestas
 
     def responder(self, opcion):
         """Evalúa la pregunta actual una sola vez y devuelve True si acertó.
@@ -65,25 +83,45 @@ class Partida:
         Si ya estaba respondida, devuelve el mismo resultado sin cambiar nada.
         ValueError si la partida terminó o la opción no está entre 0 y 3.
         """
-        raise NotImplementedError("TODO (Valentina)")
+        if self.terminada:
+            raise ValueError("No se puede responder en una partida terminada.")
+        if opcion not in (0, 1, 2, 3):
+            raise ValueError("La opción debe estar entre 0 y 3.")
+
+        pregunta = self.pregunta_actual
+        if self.ya_respondida:
+            opcion_previa = self._respuestas[self._indice_actual]
+            return pregunta.es_correcta(opcion_previa)
+
+        self._respuestas[self._indice_actual] = opcion
+        return pregunta.es_correcta(opcion)
 
     def avanzar(self):
         """Pasa a la siguiente pregunta. ValueError si la actual no fue respondida."""
-        raise NotImplementedError("TODO (Valentina)")
+        if self.terminada:
+            raise ValueError("La partida ya ha terminado.")
+        if not self.ya_respondida:
+            raise ValueError("Debes responder la pregunta actual antes de avanzar.")
+
+        self._indice_actual += 1
 
     @property
     def aciertos(self):
-        raise NotImplementedError("TODO (Valentina)")
+        total_aciertos = 0
+        for idx, opcion in self._respuestas.items():
+            if self.preguntas[idx].es_correcta(opcion):
+                total_aciertos += 1
+        return total_aciertos
 
     @property
     def errores(self):
-        raise NotImplementedError("TODO (Valentina)")
+        return len(self._respuestas) - self.aciertos
 
     @property
     def puntaje(self):
-        raise NotImplementedError("TODO (Valentina)")
+        return self.aciertos * PUNTOS_POR_ACIERTO
 
     @property
     def terminada(self):
         """True cuando ya se avanzó más allá de la última pregunta."""
-        raise NotImplementedError("TODO (Valentina)")
+        return self._indice_actual >= len(self.preguntas)
